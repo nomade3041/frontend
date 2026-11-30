@@ -40,13 +40,14 @@ export const api = {
     }),
 
   updateTask: (id, data) =>
-    request(`/tasks/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(data)
+    request("/tasks", {
+      method: "POST",
+      body: JSON.stringify({ action: "update", id, ...data })
     }),
 
   deleteTask: (id) =>
-    request(`/tasks/${id}`, {
-      method: "DELETE"
+    request("/tasks", {
+      method: "POST",
+      body: JSON.stringify({ action: "delete", id })
     })
 };
